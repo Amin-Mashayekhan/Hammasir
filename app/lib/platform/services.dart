@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/foundation.dart';
 import 'package:hammasir/map/maplibre_surface.dart';
 import 'package:hammasir/platform/device_services.dart';
@@ -24,6 +26,10 @@ Future<PlatformServices> createPlatformServices() async => PlatformServices(
   httpClient: http.Client(),
   mapSurface: MapLibreSurface.builder,
   capabilities: platformCapabilities(),
+  deviceLanguages: () => [
+    for (final locale in PlatformDispatcher.instance.locales)
+      locale.languageCode,
+  ],
 );
 
 /// What this platform can and cannot do; the screens say so where it

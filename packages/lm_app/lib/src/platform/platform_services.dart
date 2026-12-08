@@ -26,6 +26,7 @@ class PlatformServices {
     required this.httpClient,
     required this.mapSurface,
     required this.capabilities,
+    required this.deviceLanguages,
   });
 
   final Clock clock;
@@ -48,4 +49,9 @@ class PlatformServices {
 
   final MapSurfaceBuilder mapSurface;
   final PlatformCapabilities capabilities;
+
+  /// The device's languages in its order of preference, as language codes
+  /// (`fa`, `ar`, `en` …). Read once, at start, to choose the language of
+  /// a first run.
+  final List<String> Function() deviceLanguages;
 }

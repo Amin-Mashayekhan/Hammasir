@@ -48,6 +48,7 @@ class _Device {
         httpClient: MockClient((_) async => http.Response('', 503)),
         mapSurface: FakeMapSurface.builder,
         capabilities: const PlatformCapabilities.all(),
+        deviceLanguages: () => const ['fa'],
       ),
     );
   }

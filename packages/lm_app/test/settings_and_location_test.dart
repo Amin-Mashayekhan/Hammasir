@@ -57,6 +57,32 @@ void main() {
       expect(odd.relayUrl, isNull);
     });
 
+    test('a first run takes the first device language the app has', () {
+      expect(AppLanguage.firstOf(const ['de', 'ar', 'en']), AppLanguage.ar);
+      expect(AppLanguage.firstOf(const ['EN', 'fa']), AppLanguage.en);
+      expect(AppLanguage.firstOf(const ['de', 'tr']), AppLanguage.fa);
+      expect(AppLanguage.firstOf(const []), AppLanguage.fa);
+    });
+
+    test('the device language is used only until a language is stored', () {
+      expect(
+        AppSettings.fromJson(null, language: AppLanguage.ar).language,
+        AppLanguage.ar,
+      );
+      expect(
+        AppSettings.fromJson(const {
+          'onboarded': true,
+        }, language: AppLanguage.ar).language,
+        AppLanguage.ar,
+      );
+      expect(
+        AppSettings.fromJson(const {
+          'language': 'en',
+        }, language: AppLanguage.ar).language,
+        AppLanguage.en,
+      );
+    });
+
     test('each language is stored by its code and read back', () {
       for (final language in AppLanguage.values) {
         final json = AppSettings(language: language).toJson();

@@ -59,8 +59,12 @@ class UiWorld {
   }
 
   /// A device with the app opened on it (not yet shown).
+  /// With [firstRun] nothing is stored on it yet, as after installing,
+  /// and [settings] is not used.
   Future<UiDevice> device({
     AppSettings settings = onboardedSettings,
+    bool firstRun = false,
+    List<String> deviceLanguages = const ['fa'],
     http.Client? httpClient,
     PlatformCapabilities capabilities = const PlatformCapabilities.all(),
   }) async {
@@ -70,10 +74,12 @@ class UiWorld {
       randomSeed: 40 + 17 * _devices.length,
       httpClient: httpClient,
       capabilities: capabilities,
-    );
-    fake.store.documents[SettingsController.storeName] = jsonEncode(
-      settings.toJson(),
-    );
+    )..deviceLanguages = deviceLanguages;
+    if (!firstRun) {
+      fake.store.documents[SettingsController.storeName] = jsonEncode(
+        settings.toJson(),
+      );
+    }
     final device = UiDevice(this, fake);
     _devices.add(device);
     await device.open();

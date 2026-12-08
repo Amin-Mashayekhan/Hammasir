@@ -86,6 +86,45 @@ void main() {
       expect(device.core.settings.value.language, AppLanguage.ar);
       expect(world.relay.userIds, isEmpty);
     });
+
+    uiTest('a first run speaks the device language; the choice then stays', (
+      tester,
+      world,
+    ) async {
+      final device = await world.device(
+        firstRun: true,
+        deviceLanguages: const ['de', 'ar', 'en'],
+      );
+      await world.show(device);
+      expect(find.text(ar.onboardingTitle), findsOneWidget);
+      expect(device.core.settings.value.language, AppLanguage.ar);
+
+      await scrollTo(tester, 'onboarding-accept', OnboardingScreen);
+      await tapKey(tester, 'onboarding-accept');
+      await world.settle();
+      expect(find.text(ar.shareTitleOff), findsOneWidget);
+
+      // The device is switched to English; the app keeps what was stored.
+      await tester.pumpWidget(const SizedBox());
+      device.close();
+      device.fake.deviceLanguages = const ['en'];
+      await device.open();
+      await world.show(device);
+      expect(find.text(ar.shareTitleOff), findsOneWidget);
+      expect(device.core.settings.value.language, AppLanguage.ar);
+    });
+
+    uiTest('a device in a language the app does not have opens in Persian', (
+      tester,
+      world,
+    ) async {
+      final device = await world.device(
+        firstRun: true,
+        deviceLanguages: const ['de', 'tr'],
+      );
+      await world.show(device);
+      expect(find.text(fa.onboardingTitle), findsOneWidget);
+    });
   });
 
   group('the sharing switch', () {

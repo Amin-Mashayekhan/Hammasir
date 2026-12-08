@@ -94,7 +94,10 @@ class AppCore {
   /// Reads what is stored on the device and builds the app's parts. Opens
   /// no connection unless the first-run page was accepted earlier.
   static Future<AppCore> open(PlatformServices platform) async {
-    final settings = SettingsController(store: platform.store);
+    final settings = SettingsController(
+      store: platform.store,
+      deviceLanguages: platform.deviceLanguages,
+    );
     await settings.load();
     final core = AppCore._(platform, settings);
     await core.identity.load();

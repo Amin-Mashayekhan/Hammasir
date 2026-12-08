@@ -278,6 +278,9 @@ class FakeDevice {
   final FakeBattery battery = FakeBattery();
   final FakeLinks links = FakeLinks();
 
+  /// The languages the imaginary device is set to, most preferred first.
+  List<String> deviceLanguages = const ['fa'];
+
   PlatformServices get services => PlatformServices(
     clock: clock,
     random: random,
@@ -291,6 +294,7 @@ class FakeDevice {
     httpClient: httpClient,
     mapSurface: FakeMapSurface.builder,
     capabilities: capabilities,
+    deviceLanguages: () => deviceLanguages,
   );
 
   static http.Client _noHttp() => _FailingClient();

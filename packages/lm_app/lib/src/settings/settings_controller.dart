@@ -19,8 +19,21 @@ enum AppLanguage {
 
   final String code;
 
-  static AppLanguage ofCode(Object? code) =>
-      values.firstWhere((l) => l.code == code, orElse: () => fa);
+  static AppLanguage ofCode(Object? code, {AppLanguage orElse = fa}) =>
+      values.firstWhere((l) => l.code == code, orElse: () => orElse);
+
+  /// The first of the device's languages, in its order of preference,
+  /// that the app has; Persian when it has none of them. [codes] are
+  /// language codes such as `ar` or `en`; letter case does not matter.
+  static AppLanguage firstOf(Iterable<String> codes) {
+    for (final code in codes) {
+      final lower = code.toLowerCase();
+      for (final language in values) {
+        if (language.code == lower) return language;
+      }
+    }
+    return fa;
+  }
 }
 
 @immutable
@@ -37,13 +50,16 @@ class AppSettings {
 
   /// Reads what [toJson] wrote. Anything missing or of the wrong kind
   /// falls back to its default, so an older or damaged document still
-  /// opens.
-  factory AppSettings.fromJson(Object? json) {
-    if (json is! Map<String, dynamic>) return const AppSettings();
+  /// opens. A missing language becomes [language].
+  factory AppSettings.fromJson(
+    Object? json, {
+    AppLanguage language = AppLanguage.fa,
+  }) {
+    if (json is! Map<String, dynamic>) return AppSettings(language: language);
     final relay = json['relayUrl'];
     final routing = json['routingUrl'];
     return AppSettings(
-      language: AppLanguage.ofCode(json['language']),
+      language: AppLanguage.ofCode(json['language'], orElse: language),
       onboarded: json['onboarded'] == true,
       shareExplained: json['shareExplained'] == true,
       searchExplained: json['searchExplained'] == true,
@@ -126,11 +142,17 @@ class AppSettings {
 
 /// Owns the settings document. The only writer of [state].
 class SettingsController {
-  SettingsController({required this._store});
+  SettingsController({
+    required this._store,
+    List<String> Function() deviceLanguages = _none,
+  }) : _deviceLanguages = deviceLanguages;
+
+  static List<String> _none() => const [];
 
   static const String storeName = 'settings';
 
   final JsonStore _store;
+  final List<String> Function() _deviceLanguages;
   final SerialQueue _saves = SerialQueue();
   final ValueNotifier<AppSettings> _state = ValueNotifier(const AppSettings());
 
@@ -138,8 +160,15 @@ class SettingsController {
 
   AppSettings get value => _state.value;
 
+  /// Reads the stored settings. Until a language has been stored (a
+  /// first run, before anything is saved), the language is the device's
+  /// own when the app has it. Once stored, the user's choice stays,
+  /// whatever the device says later.
   Future<void> load() async {
-    _state.value = AppSettings.fromJson(await _store.read(storeName));
+    _state.value = AppSettings.fromJson(
+      await _store.read(storeName),
+      language: AppLanguage.firstOf(_deviceLanguages()),
+    );
   }
 
   /// Changes the settings and writes them. The returned future completes
