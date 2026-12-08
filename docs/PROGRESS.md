@@ -57,7 +57,6 @@ State on 2026-12-08. Version 0.1.0, not released. Nothing is committed to git ye
 - The system's permission text on iOS and macOS is one string in three languages, not localised per language (that needs the Xcode project, which only a Mac can check).
 - No native Arabic speaker has read the Arabic texts or the guidance table (`packages/lm_core/test/data/guidance_ar.json`). The Persian table is also still waiting for the owner's reading.
 - Arabic shows Latin digits (decision 0010). Readers who expect Arabic-Indic digits would notice.
-- The app does not follow the device's language on the first run: it opens in Persian, and the first page offers the other two.
 - The encryption design has not been reviewed by a specialist (decision 0005).
 - No licence file for the app's own code.
 
@@ -113,6 +112,7 @@ The owner asked for English, Arabic and Persian. Arabic was added as the third l
 - 196 screen texts in `app_ar.arb`, with all six Arabic plural forms where a number is counted.
 - `ArText` in the core for distances, durations, "ago" and turn instructions. It is specified by a hand-written table of 139 cases (76 sentences, 21 distances, 23 durations, 19 ages), written before the code. Removing the Arabic number agreement on purpose made two tests fail.
 - The picker on the first page and in settings, the start-up failure page and the iOS/macOS permission sentence.
+- A first run opens in the device's language when the app has it, otherwise in Persian; once a language is stored, it stays. The device's languages are a new entry of `PlatformServices` (`deviceLanguages`), read once at start. Tested with a simulated device set to German, Arabic and English (it opens in Arabic, and stays Arabic after the device is switched to English) and one set to German and Turkish (Persian). Making the settings ignore the device made the test fail (tried). The runner's part, reading the system's list of languages, has not been seen on a device.
 - Tests for storing the choice, right-to-left direction, search language, and the wording of each language. The layout tests now walk every screen in all three languages. In Arabic with large text on a small phone, they found that the settings page's connection-test button was not yet built when the walk tried to tap it. The page was not broken; the walk now scrolls to the button first, as it already did for the routing button.
 
 A second agent, on a different model (Sonnet), read the Arabic without being told what to expect. It found:

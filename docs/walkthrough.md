@@ -6,7 +6,7 @@ Locally: `cd server && npm run dev:node`, then build or run the app with `--dart
 
 ## The main path
 
-1. **First run.** Open the app on A. The first page says, in Persian, what the app sends and to whom (map tiles, search text, route end points, positions only while sharing, public keys). Nothing has been sent yet. Switch the language to Arabic: the page reads right to left, in Arabic. Switch to English, then back to Persian. Accept.
+1. **First run.** Open the app on A. The first page is in the phone's language if it is Persian, Arabic or English, otherwise in Persian. It says what the app sends and to whom (map tiles, search text, route end points, positions only while sharing, public keys). Nothing has been sent yet. Switch the language to Arabic: the page reads right to left, in Arabic. Switch to English, then back to Persian. Accept.
 2. **Map.** The map of Tehran appears. At the bottom of the map stands "OpenFreeMap © OpenMapTiles · Data from OpenStreetMap"; a tap opens the licence page in the browser. The sharing bar says sharing is off and nobody sees the position.
 3. **Own id.** Open the people page. A has an id of nine characters in three groups. Close and reopen the app: the id is the same.
 4. **Request.** Do steps 1–3 on B. On B, type A's id (lower case and spaces are fine) and send. B lists it under sent requests. On A, without reloading, the request appears with Accept, Reject and Block.

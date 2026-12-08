@@ -8,7 +8,7 @@ First version. Nothing has been published and no relay has been deployed. One co
 
 ### The app
 
-- Three languages: Persian (the default), Arabic and English, chosen on the first page or in settings. Persian and Arabic read right to left. Distances, times and turn instructions are said in each language's own way.
+- Three languages: Persian, Arabic and English. A first run opens in the device's language when it is one of the three, otherwise in Persian; the language can be changed on the first page or in settings. Persian and Arabic read right to left. Distances, times and turn instructions are said in each language's own way.
 - First-run page that says what the app sends and to whom, before anything is sent.
 - Map of the world from OpenFreeMap with the user's own position.
 - An account without e-mail, phone number or password: keys made on the device and a nine-character id.
