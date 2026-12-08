@@ -1,0 +1,67 @@
+{
+  "alphabet": "23456789ABCDEFGHJKMNPQRSTUVWXYZ",
+  "valid": [
+    {
+      "body": "22222222",
+      "check": "2"
+    },
+    {
+      "body": "ZZZZZZZZ",
+      "check": "7"
+    },
+    {
+      "body": "ABCDEFGH",
+      "check": "B"
+    },
+    {
+      "body": "K7P29QX4",
+      "check": "7"
+    },
+    {
+      "body": "23456789",
+      "check": "M"
+    },
+    {
+      "body": "HAMMAS2R",
+      "check": "J"
+    },
+    {
+      "body": "Z2Z2Z2Z2",
+      "check": "J"
+    },
+    {
+      "body": "9X8W7V6U",
+      "check": "R"
+    }
+  ],
+  "invalid": [
+    {
+      "input": "",
+      "problem": "empty"
+    },
+    {
+      "input": "ABCDEFGH",
+      "problem": "wrongLength"
+    },
+    {
+      "input": "ABCDEFGHJK",
+      "problem": "wrongLength"
+    },
+    {
+      "input": "ABCDEFG0X",
+      "problem": "badCharacter"
+    },
+    {
+      "input": "ABCDEFGIX",
+      "problem": "badCharacter"
+    },
+    {
+      "input": "ABCDEFGHC",
+      "problem": "badCheck"
+    },
+    {
+      "input": "BACDEFGHB",
+      "problem": "badCheck"
+    }
+  ]
+}

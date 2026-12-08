@@ -1,0 +1,28 @@
+{
+  "senderId": "ABCDEFGHB",
+  "sid": "lpeYmZqbnJ2en6ChoqOkpQ",
+  "sessionKey": "CgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCk",
+  "plaintext": "{\"la\":35.6892,\"lo\":51.389,\"ac\":12.0,\"sp\":3.4,\"hd\":120.0,\"t\":1796700000000,\"nx\":10}",
+  "cases": [
+    {
+      "seq": 1,
+      "nonce": "AAAAAAAAAAAAAAAB",
+      "box": "PH7q9wYYUqLZ-Z6xO9uKlYfaAKR6Ib_Pm6uSpiTIqRN8H5Yn3c0Ervs1ECBW3cKLHyDYB-4cl0vfATPYuvladO9DgZCSvzktArs5KPK1nUzzEAr--9P88qrqMxE3whTtA2U"
+    },
+    {
+      "seq": 2,
+      "nonce": "AAAAAAAAAAAAAAAC",
+      "box": "vdQsuRG9m1HQCIkFhDXabGAE1Ubeauaz2SRX2afZL5L-mX2OXyz_j99C58x6kceY4Hh_6GGhvyuoiQWQyBfuyLXX_SrbP8ED6FSdqX1sBcChnoc5aJ52C9MnDw42oDVXA_w"
+    },
+    {
+      "seq": 4294967296,
+      "nonce": "AAAAAAAAAAEAAAAA",
+      "box": "RYS4yWFtbYnvkc3Qg7mSnTgWjkP84lQVSFWkw4yaRO5CfTbBtc48mCl3HkH7kuPwPY-yWlDbD8ME2_OctFQar_Ma2aByw6ufc7mVLo1lKW-seR0hHCvxhIR1Cdl7amW8Ti0"
+    },
+    {
+      "seq": 9007199254740991,
+      "nonce": "AAAAAAAf________",
+      "box": "CbTLnjiDQJIHlHcISqEmQDHETouG4rdsdESudsyUxmQSPoWpZpKLDY3gB-6pd6cvp8RAmpq-WAWHL1JU_i9y-lo7dtZLiNsnqAAWRmfRF88Bl-1kXp6_SU8YdTBO90IBH14"
+    }
+  ]
+}

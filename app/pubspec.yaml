@@ -1,0 +1,31 @@
+name: hammasir
+description: Hammasir - map, routing and consented live location sharing.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  geolocator: ^14.2.0
+  geolocator_linux: ^0.3.0
+  http: ^1.6.0
+  lm_app:
+  lm_core:
+  maplibre: ^0.4.1
+  path_provider: ^2.1.6
+  url_launcher: ^6.3.3
+  web: ^1.1.2
+  web_socket_channel: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true

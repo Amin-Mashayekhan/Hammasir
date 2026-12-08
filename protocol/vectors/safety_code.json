@@ -1,0 +1,13 @@
+{
+  "a": {
+    "userId": "ABCDEFGHB",
+    "signPub": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+    "encPub": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns"
+  },
+  "b": {
+    "userId": "K7P29QX47",
+    "signPub": "rcFAEfgtHFbZVqpPnXPYhYNhpgYEhSXg0Ixjjcdd2Mc",
+    "encPub": "JE_juWPomd0pW6_84kjTUw86mnR5ugYwAmgOv-etrUk"
+  },
+  "code": "1482 1712 0285"
+}

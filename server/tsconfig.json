@@ -1,0 +1,19 @@
+{
+  // Core, Node dev host and Node-side tests. The Cloudflare glue has its own tsconfig.workers.json.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src/core/**/*.ts", "src/node/**/*.ts", "test/**/*.ts", "vitest.config.ts"],
+  "exclude": ["test/workers/**"]
+}

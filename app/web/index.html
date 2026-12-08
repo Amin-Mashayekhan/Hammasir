@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <!-- Replaced by the value of `--base-href` given to `flutter build web`. -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hammasir: map, routing and consented live location sharing.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Hammasir">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Hammasir</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!--
+    The map engine is served from this app's own folder, never from a CDN:
+    the app's network uses are a closed list (see CLAUDE.md), and a CDN that
+    cannot be reached would leave the map blank. See web/vendor/README.md.
+  -->
+  <script>
+    window.flutterMapLibre = {
+      maplibreGlBaseUrl: new URL('vendor/maplibre-gl/', document.baseURI).href,
+      pmtilesBaseUrl: new URL('vendor/pmtiles/', document.baseURI).href,
+    };
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

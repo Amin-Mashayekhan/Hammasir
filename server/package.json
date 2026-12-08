@@ -1,0 +1,34 @@
+{
+  "name": "hammasir-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hammasir relay server (protocol v1): Cloudflare Worker + one SQLite Durable Object, with a Node dev host.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check:forbidden": "node scripts/check-forbidden.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.workers.json",
+    "test": "npm run check:forbidden && npm run typecheck && vitest run --config vitest.config.ts && vitest run --config vitest.workers.config.ts",
+    "test:workers": "vitest run --config vitest.workers.config.ts",
+    "dev:node": "tsx src/node/dev_server.ts",
+    "dev:wrangler": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test:node": "vitest run --config vitest.config.ts",
+    "build:check": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.4",
+    "@cloudflare/workers-types": "5.20261207.1",
+    "@types/node": "22.20.7",
+    "@types/ws": "8.18.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.171.1"
+  }
+}

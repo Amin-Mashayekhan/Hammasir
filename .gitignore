@@ -1,0 +1,15 @@
+.dart_tool/
+build/
+coverage/
+*.iml
+.idea/
+.vscode/
+.flutter-plugins*
+node_modules/
+.wrangler/
+.dev.vars
+*.jks
+*.keystore
+key.properties
+local.properties
+/dist/

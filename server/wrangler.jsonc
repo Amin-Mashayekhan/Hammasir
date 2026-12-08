@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hammasir-relay",
+  "main": "src/cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": false },
+  "send_metrics": false,
+  "durable_objects": {
+    "bindings": [{ "name": "RELAY", "class_name": "RelayObject" }]
+  },
+  // The free plan only offers SQLite-backed Durable Objects.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RelayObject"] }],
+  "vars": {
+    "APP_MIN_VERSION": "0.1.0",
+    "APP_LATEST_VERSION": "0.1.0",
+    "APP_URL": ""
+  }
+}

@@ -1,0 +1,11 @@
+name: hammasir_workspace
+description: Workspace root for Hammasir (map, routing and consented live location). Holds no code of its own.
+publish_to: none
+
+environment:
+  sdk: ^3.13.7
+
+workspace:
+  - app
+  - packages/lm_app
+  - packages/lm_core

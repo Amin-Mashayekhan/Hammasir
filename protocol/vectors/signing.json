@@ -1,0 +1,16 @@
+{
+  "note": "Ed25519 is deterministic: the same seed and message always give the same signature.",
+  "signSeed": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA",
+  "signPub": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+  "encPub": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns",
+  "userId": "ABCDEFGHB",
+  "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+  "register": {
+    "signedText": "hammasir-v1-register\nyMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc\nebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ\nWGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns",
+    "sig": "m0QIA8rU52rBAa3bovfRlwseWu6a8VrxeRw_k3WLdT-0JvtXEk9gpISjuvDdvki8brBekqoNJdlzRjhrPSAlCw"
+  },
+  "auth": {
+    "signedText": "hammasir-v1-auth\nyMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc\nABCDEFGHB",
+    "sig": "fUR5kP3Si9_Fm36YXRLGIRCSPrJd0QbFDv4Cyshgf4wOWoDJbK1P6Y__RdWmun11JySYhr1GMYTlG4dBFAWsBQ"
+  }
+}

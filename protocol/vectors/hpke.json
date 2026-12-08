@@ -1,0 +1,16 @@
+{
+  "suite": "DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, ChaCha20Poly1305, base",
+  "info": "hammasir-v1-session-key",
+  "senderId": "ABCDEFGHB",
+  "senderSignSeed": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA",
+  "senderSignPub": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+  "recipientId": "K7P29QX47",
+  "recipientEncSeed": "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4A",
+  "recipientEncPub": "JE_juWPomd0pW6_84kjTUw86mnR5ugYwAmgOv-etrUk",
+  "recipientSignSeed": "QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eX2A",
+  "sid": "lpeYmZqbnJ2en6ChoqOkpQ",
+  "ephemeralSeed": "tLW2t7i5uru8vb6_wMHCw8TFxsfIycrLzM3Oz9DR0tM",
+  "sessionKey": "CgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCk",
+  "key": "JEjynW598_YK_KubmoofgkC99WmXmLKLcRVu3Er6ukVewHexCDz6rQAU2ccSAPIRMDY-DK_XFKpyn_XkNPYf0I3wqlUe5zTFHr-PpveVbJc",
+  "sig": "Y0_H_4spfablRd_TLeVNogHOksZrfF-DlHooo7SaakZkwgfTPYk6cQE6P7rozhX34lURnyx0jdMfX1lueb87DA"
+}
